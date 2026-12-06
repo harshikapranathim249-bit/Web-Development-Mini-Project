@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Information Website</title>
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f7fbfb;
+    color: #263b3a;
+}
+
+/* Navigation Bar */
+header {
+    background: white;
+    padding: 20px 7%;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #168b80;
+    font-size: 28px;
+}
+
+.logo span,
+footer span {
+    color: #ff9c75;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 28px;
+}
+
+.navbar ul li a {
+    text-decoration: none;
+    color: #344b49;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.navbar ul li a:hover {
+    color: #168b80;
+}
+
+.nav-btn {
+    background: #168b80;
+    color: white;
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 25px;
+}
+
+/* Hero Section */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 75px 8%;
+    gap: 40px;
+    background: #e8f7f4;
+}
+
+.hero-content {
+    width: 50%;
+}
+
+.hero-content h1 {
+    font-size: 55px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: #203f3b;
+}
+
+.hero-content h1 span {
+    color: #168b80;
+}
+
+.hero-content p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #627875;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: #168b80;
+    color: white;
+    text-decoration: none;
+    padding: 14px 25px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.btn:hover,
+.nav-btn:hover {
+    background: #10665f;
+}
+
+.hero-image {
+    width: 48%;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 370px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+/* About Section */
+.about {
+    display: flex;
+    align-items: center;
+    gap: 55px;
+    padding: 80px 8%;
+}
+
+.about-image {
+    width: 48%;
+}
+
+.about-image img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+.about-content {
+    width: 52%;
+}
+
+.about-content h4,
+.section-title h4,
+.contact h4 {
+    color: #168b80;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.about-content h2,
+.section-title h2 {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.about-content p {
+    color: #657775;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+/* Services Section */
+.services {
+    background: #edf8f6;
+    padding: 75px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title p {
+    color: #71817f;
+}
+
+.service-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 30px 22px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.icon {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    margin-bottom: 15px;
+    color: #168b80;
+}
+
+.card p {
+    color: #71817f;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.card a {
+    text-decoration: none;
+    color: #168b80;
+    font-weight: bold;
+}
+
+/* Health Tips */
+.tips {
+    padding: 80px 8%;
+}
+
+.tips-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.tip-box {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+}
+
+.tip-box img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.tip-box h3 {
+    padding: 18px 20px 8px;
+    color: #168b80;
+}
+
+.tip-box p {
+    padding: 0 20px 22px;
+    color: #71817f;
+    line-height: 1.6;
+}
+
+/* Contact Section */
+.contact {
+    text-align: center;
+    background: #e5f5f2;
+    padding: 65px 20px;
+}
+
+.contact h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.contact p {
+    color: #627875;
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+.contact .btn {
+    margin: 7px;
+}
+
+/* Footer */
+footer {
+    background: #173d39;
+    text-align: center;
+    padding: 35px 20px;
+    color: white;
+}
+
+footer h2 {
+    margin-bottom: 12px;
+}
+
+footer p {
+    color: #c4d8d4;
+    margin: 15px 0;
+}
+
+.footer-links {
+    margin: 20px 0;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+}
+
+.footer-links a:hover {
+    color: #ff9c75;
+}
+
+.copyright {
+    border-top: 1px solid #41615c;
+    padding-top: 20px;
+    font-size: 13px;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+    .service-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .navbar ul {
+        gap: 12px;
+    }
+
+    .hero-content h1 {
+        font-size: 40px;
+    }
+}
+
+@media (max-width: 650px) {
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .navbar ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero,
+    .about {
+        flex-direction: column;
+    }
+
+    .hero-content,
+    .hero-image,
+    .about-image,
+    .about-content {
+        width: 100%;
+    }
+
+    .service-container,
+    .tips-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    .about-content h2,
+    .section-title h2 {
+        font-size: 28px;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">HealthCare<span>+</span></h2>
+
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#tips">Health Tips</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <a href="#contact" class="nav-btn">Get Help</a>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Your Health,<br>
+                Our <span>Priority</span></h1>
+
+            <p>
+                Take care of your health with trusted
+                medical information, expert guidance
+                and healthy lifestyle tips.
+            </p>
+
+            <a href="#services" class="btn">Explore Services</a>
+        </div>
+
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=85"
+            alt="Healthcare professional">
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=800&q=85"
+            alt="Medical healthcare">
+        </div>
+
+        <div class="about-content">
+            <h4>ABOUT HEALTHCARE+</h4>
+            <h2>We Care About Your Health</h2>
+
+            <p>
+                Healthcare+ is an informative healthcare
+                platform designed to spread awareness
+                about health, fitness, nutrition and
+                disease prevention.
+            </p>
+
+            <p>
+                Our goal is to help people understand
+                healthcare and make informed decisions
+                for a healthier life.
+            </p>
+
+            <a href="#services" class="btn">Learn More</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-title">
+            <h4>WHAT WE OFFER</h4>
+            <h2>Our Healthcare Services</h2>
+            <p>Explore important healthcare information.</p>
+        </div>
+
+        <div class="service-container">
+
+            <div class="card">
+                <div class="icon">🩺</div>
+                <h3>Medical Information</h3>
+                <p>
+                    Learn about common diseases,
+                    symptoms and prevention methods.
+                </p>
+                <a href="https://www.who.int/health-topics"
+                   target="_blank">Read More →</a>
+            </div>
+
+            <div class="card">
+                <div class="icon">🥗</div>
+                <h3>Healthy Nutrition</h3>
+                <p>
+                    Discover healthy eating habits
+                    and balanced nutrition.
+                </p>
+                <a href="https://www.nutrition.gov/"
+                   target="_blank">Read More →</a>
+            </div>
+
+            <div class="card">
+                <div class="icon">💪</div>
+                <h3>Fitness & Exercise</h3>
+                <p>
+                    Understand the importance of
+                    daily exercise and fitness.
+                </p>
+                <a href="https://www.cdc.gov/physical-activity/"
+                   target="_blank">Read More →</a>
+            </div>
+
+            <div class="card">
+                <div class="icon">🧠</div>
+                <h3>Mental Wellness</h3>
+                <p>
+                    Explore ways to maintain
+                    emotional and mental well-being.
+                </p>
+                <a href="https://www.who.int/health-topics/mental-health"
+                   target="_blank">Read More →</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Health Tips Section -->
+    <section class="tips" id="tips">
+        <div class="section-title">
+            <h4>STAY HEALTHY</h4>
+            <h2>Simple Health Tips</h2>
+        </div>
+
+        <div class="tips-container">
+
+            <div class="tip-box">
+                <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=600&q=85"
+                alt="Exercise">
+                <h3>Exercise Daily</h3>
+                <p>Stay active with regular physical activity.</p>
+            </div>
+
+            <div class="tip-box">
+                <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=600&q=85"
+                alt="Healthy food">
+                <h3>Eat Healthy Food</h3>
+                <p>Choose balanced meals with fruits and vegetables.</p>
+            </div>
+
+            <div class="tip-box">
+                <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=600&q=85"
+                alt="Nature and relaxation">
+                <h3>Relax Your Mind</h3>
+                <p>Take breaks and maintain a healthy routine.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h4>GET IN TOUCH</h4>
+        <h2>Your Health Matters!</h2>
+        <p>
+            Explore trusted healthcare resources
+            and learn more about staying healthy.
+        </p>
+
+        <a href="https://www.who.int/"
+           target="_blank" class="btn">Visit WHO Website</a>
+
+        <a href="https://www.mohfw.gov.in/"
+           target="_blank" class="btn">Indian Health Ministry</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h2>HealthCare<span>+</span></h2>
+
+        <p>
+            Your health is your greatest wealth.
+        </p>
+
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#tips">Health Tips</a>
+        </div>
+
+        <p class="copyright">
+            © 2026 Healthcare+ | All Rights Reserved
+        </p>
+    </footer>
+
+</body>
+</html>
